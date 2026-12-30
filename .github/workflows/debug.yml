@@ -6,19 +6,8 @@ jobs:
   look:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with: { node-version: 24 }
-      - run: npm ci --ignore-scripts && npm run check
       - run: curl -fsSL https://lmstudio.ai/install.sh | bash
       - run: |
-          export PATH="$HOME/.lmstudio/bin:$PATH"
-          lms --version || true
-          sleep 5
-          timeout 400 lms get qwen/qwen3-1.7b -y 2>&1 | tail -3 || true
-          lms ls || true
-          timeout 600 node tests/lmstudio.mts || echo "exit $?"
-          lms server start --help; lms chat --help
-          lms server start
-          cat ~/.lmstudio/.internal/http-server-config.json ~/.lmstudio/settings.json; ls ~/.lmstudio ~/.lmstudio/.internal
-          curl -s http://localhost:1234/api/v1/chat -H 'content-type: application/json' -d '{"model":"qwen/qwen3-1.7b","input":"When does the Harbour Library in Tornby open? Search the web.","integrations":[{"type":"plugin","id":"automatio/web"}],"context_length":8192}' | head -c 3000
+          cd ~/.lmstudio/llmster; ls -R . | head -40
+          for f in $(grep -rl "logIncomingTokens" . | head -5); do echo "== $f"; grep -aoE ".{0,900}logIncomingTokens.{0,1500}" "$f" | head -3; done
+          for f in $(grep -rl "server configuration allows plugin usage" . | head -3); do echo "== $f"; grep -aoE ".{0,1200}server configuration allows plugin usage.{0,100}" "$f" | head -2; done
