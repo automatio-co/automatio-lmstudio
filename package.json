@@ -1,0 +1,18 @@
+{
+  "private": true,
+  "name": "automatio-web",
+  "description": "Automatio web search and page reading for LM Studio",
+  "license": "MIT",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test tests/web.test.mts"
+  },
+  "dependencies": {
+    "@lmstudio/sdk": "^2.1.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

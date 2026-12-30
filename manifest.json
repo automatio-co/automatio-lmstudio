@@ -1,0 +1,7 @@
+{
+  "type": "plugin",
+  "runner": "node",
+  "owner": "automatio",
+  "name": "web",
+  "description": "Web search and page reading for local models, with one Automatio API key"
+}

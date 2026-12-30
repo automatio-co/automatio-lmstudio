@@ -1,0 +1,25 @@
+name: debug
+on:
+  push:
+    branches: [debug]
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm ci --ignore-scripts && npm run check
+      - run: curl -fsSL https://lmstudio.ai/install.sh | bash
+      - run: |
+          export PATH="$HOME/.lmstudio/bin:$PATH"
+          lms --version || true
+          lms daemon up || true
+          sleep 5
+          lms --help; lms dev --help; lms push --help; lms login --help; lms get --help | head -30
+          timeout 400 lms get qwen/qwen3-1.7b -y 2>&1 | tail -3 || true
+          lms ls || true
+          timeout 170 lms dev --install -y 2>&1 | tail -20 || timeout 100 lms dev --install 2>&1 | tail -20 || true
+          find ~/.lmstudio -maxdepth 4 -not -path "*/node_modules*" -not -path "*/vendor/*" | head -100
+          find ~/.lmstudio/extensions -maxdepth 6 -not -path "*/node_modules*" | head -60
+          lms server start; curl -s http://localhost:1234/api/v1/models | head -c 1500
