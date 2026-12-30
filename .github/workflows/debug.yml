@@ -7,7 +7,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: curl -fsSL https://lmstudio.ai/install.sh | bash
-      - run: |
-          cd ~/.lmstudio/llmster; ls -R . | head -40
-          for f in $(grep -rl "logIncomingTokens" . | head -5); do echo "== $f"; grep -aoE ".{0,900}logIncomingTokens.{0,1500}" "$f" | head -3; done
-          for f in $(grep -rl "server configuration allows plugin usage" . | head -3); do echo "== $f"; grep -aoE ".{0,1200}server configuration allows plugin usage.{0,100}" "$f" | head -2; done
+      - uses: actions/checkout@v5
+      - run: python3 tests/find.py
