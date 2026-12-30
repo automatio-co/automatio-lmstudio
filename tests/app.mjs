@@ -82,6 +82,8 @@ async function ask(question) {
 }
 
 await step("the app opens a chat with a model", async () => {
+  const news = page.getByText("Introducing: LM Link");
+  if (await news.isVisible()) await news.locator("xpath=following::button[1]").click({ timeout: 5000 }).catch(() => {});
   await page.getByText("New chat", { exact: true }).first().click();
   await label("Model picker").first().click();
   await page.getByText("Qwen3 1.7B", { exact: true }).first().click();

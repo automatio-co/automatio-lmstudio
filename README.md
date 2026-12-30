@@ -5,9 +5,11 @@ A local model knows nothing about last week. This plugin gives it two tools:
 | Tool | What the model gets |
 |---|---|
 | `web_search` | title, address and a short description of the results for its words |
-| `read_web_page` | the text of a page without menus and ads. A long page comes in parts, so it does not fill the context |
+| `read_web_page` | the text of a page as Markdown. A long page comes in parts, so it does not fill the context |
 
 Example: switch the plugin on in a chat with a model that can use tools, and ask `When does the Vienna State Opera play in January? Search the web and read a page before you answer.`
+
+![A chat in LM Studio: the model searched, read a page and answered. On the right the settings of the plugin](https://raw.githubusercontent.com/automatio-co/automatio-lmstudio/main/store/answer.png)
 
 ## Before the first use
 
@@ -38,7 +40,7 @@ A web page is written by strangers, and a small model can take a sentence on it 
 npm ci --ignore-scripts
 npm run check
 npm test                      # Node 24
-node tests/lmstudio.mts       # in a real LM Studio with a small model, see .github/workflows/test.yml
+node tests/app.mjs            # in the real LM Studio app with a small model, see .github/workflows/test.yml
 lms dev                       # try it in your own LM Studio
 ```
 

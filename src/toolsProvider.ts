@@ -30,7 +30,7 @@ export async function toolsProvider(ctl: ToolsProviderController) {
     }),
     tool({
       name: "read_web_page",
-      description: "Opens a web page and returns its text without menus and ads. A long page comes in parts: next_start in the result is where the next part starts.",
+      description: "Opens a web page and returns its text as Markdown. A long page comes in parts: next_start in the result is where the next part starts.",
       parameters: {
         url: z.string().min(4).describe("Address of the page"),
         start: z.number().int().min(0).optional().describe("Leave it out for the beginning of the page. For the next part use next_start of the last result"),
