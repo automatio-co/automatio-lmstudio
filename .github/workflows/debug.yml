@@ -18,3 +18,7 @@ jobs:
           timeout 400 lms get qwen/qwen3-1.7b -y 2>&1 | tail -3 || true
           lms ls || true
           timeout 600 node tests/lmstudio.mts || echo "exit $?"
+          lms server start --help; lms chat --help
+          lms server start
+          cat ~/.lmstudio/.internal/http-server-config.json ~/.lmstudio/settings.json; ls ~/.lmstudio ~/.lmstudio/.internal
+          curl -s http://localhost:1234/api/v1/chat -H 'content-type: application/json' -d '{"model":"qwen/qwen3-1.7b","input":"When does the Harbour Library in Tornby open? Search the web.","integrations":[{"type":"plugin","id":"automatio/web"}],"context_length":8192}' | head -c 3000
