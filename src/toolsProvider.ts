@@ -6,7 +6,8 @@ import { part, readPage, search } from "./service.ts";
 const KEEP_PAGES = 5;
 
 export async function toolsProvider(ctl: ToolsProviderController) {
-  const key = () => ctl.getGlobalPluginConfig(globalConfigSchematics).get("apiKey").trim();
+  // LM Studio without a window has no place for the settings of a plugin, so a server gives the key in its environment
+  const key = () => ctl.getGlobalPluginConfig(globalConfigSchematics).get("apiKey").trim() || (process.env.AUTOMATIO_API_KEY ?? "").trim();
   const config = () => ctl.getPluginConfig(configSchematics);
   /** Pages this chat has read, so that the next part of a long page is not fetched and paid again */
   const pages = new Map<string, string>();

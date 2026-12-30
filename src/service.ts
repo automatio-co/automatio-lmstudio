@@ -5,7 +5,7 @@ export interface SearchResult { title: string; url: string; description?: string
 
 /** Calls a tool of the service. Every failure becomes a sentence that the person and the model can use. */
 async function call<T>(tool: string, body: Record<string, string>, key: string, signal: AbortSignal): Promise<T> {
-  if (!key) throw new Error("The Automatio API key is missing. The person adds it in LM Studio, in the settings of this plugin.");
+  if (!key) throw new Error("The Automatio API key is missing. The person adds it in LM Studio, in the settings of this plugin, or as AUTOMATIO_API_KEY on a server.");
   let response: Response;
   try {
     response = await fetch(`${SERVICE}/${tool}`, {
@@ -15,7 +15,7 @@ async function call<T>(tool: string, body: Record<string, string>, key: string, 
       body: JSON.stringify(body),
       signal: AbortSignal.any([signal, AbortSignal.timeout(LONGEST_MS)]),
     });
-  } catch (error) {
+  } catch {
     signal.throwIfAborted();
     throw new Error("automatio.ai did not answer.");
   }
