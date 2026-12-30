@@ -17,7 +17,7 @@ for (const step of (process.env.STEPS ?? "").split("|").filter(Boolean)) {
     if (kind === "key") await page.keyboard.press(what);
     if (kind === "type") await page.keyboard.type(what);
     if (kind === "css") await page.locator(what).first().click({ timeout: 8000 });
-    if (kind === "html") writeFileSync("out/page.html", await page.content());
+    if (kind === "html") writeFileSync(`out/page-${n}.html`, await page.content());
   } catch (error) { console.log("step failed", step, error.message.slice(0, 200)); }
   await wait(2500);
   await show(step.replace(/[^a-z0-9]+/gi, "-").slice(0, 30));
