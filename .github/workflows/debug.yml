@@ -10,11 +10,13 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 24 }
       - run: npm ci --ignore-scripts && npm install --no-save --ignore-scripts playwright-core
+      - uses: actions/cache@v5
+        with: { path: ~/.lmstudio/models, key: qwen3-1.7b }
       - run: |
           curl -fsSL https://lmstudio.ai/install.sh | bash
           echo "$HOME/.lmstudio/bin" >> "$GITHUB_PATH"; export PATH="$HOME/.lmstudio/bin:$PATH"
           lms daemon up; sleep 3
-          for n in 1 2 3 4; do timeout 300 lms get qwen/qwen3-1.7b -y > /dev/null 2>&1; lms ls | grep -q 1.7b && break; sleep 5; done; lms ls
+          for n in 1 2 3 4; do lms ls | grep -q 1.7b && break; timeout 300 lms get qwen/qwen3-1.7b -y > /dev/null 2>&1; lms ls | grep -q 1.7b && break; sleep 5; done; lms ls
       - run: |
           sudo apt-get update -q >/dev/null; sudo apt-get install -yq xvfb openbox libfuse2t64 libnss3 libgtk-3-0t64 libasound2t64 libgbm1 | tail -1
           curl -fsSL -A "Mozilla/5.0" -o /tmp/lm.AppImage https://lmstudio.ai/download/latest/linux/x64; chmod +x /tmp/lm.AppImage

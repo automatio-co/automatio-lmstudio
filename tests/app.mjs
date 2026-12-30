@@ -94,6 +94,7 @@ await step("the plugin is in the list, with its settings", async () => {
   await label("Integrations").first().click();
   await page.getByText("automatio/web", { exact: true }).first().click();
   await page.getByPlaceholder("Your key").waitFor();
+  await page.getByText("read_web_page", { exact: true }).first().waitFor();
   for (const word of ["Search results", "Page length", "Automatio API key", "web_search", "read_web_page"]) assert.ok((await words()).includes(word), word);
   await panel.getByRole("switch").first().click();
   await shot("panel");
