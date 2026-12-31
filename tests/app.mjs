@@ -83,7 +83,9 @@ async function ask(question) {
 
 await step("the app opens a chat with a model", async () => {
   const news = page.getByText("Introducing: LM Link");
-  if (await news.isVisible()) await news.locator("xpath=following::button[1]").click({ timeout: 5000 }).catch(() => {});
+  // The cross of the news bubble has no name, so it is found by its place
+  const place = await news.boundingBox();
+  if (place) await page.mouse.click(place.x + 344, place.y + place.height / 2);
   await page.getByText("New chat", { exact: true }).first().click();
   await label("Model picker").first().click();
   await page.getByText("Qwen3 1.7B", { exact: true }).first().click();
