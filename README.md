@@ -9,7 +9,7 @@ A local model knows nothing about last week. This plugin gives it two tools:
 
 Example: switch the plugin on in a chat with a model that can use tools, and ask `When does the Vienna State Opera play in January? Search the web and read a page before you answer.`
 
-![A chat in LM Studio: the model searched, read a page and answered. On the right the settings of the plugin](https://raw.githubusercontent.com/automatio-co/automatio-lmstudio/main/store/answer.png)
+[A picture of such a chat](https://github.com/automatio-co/automatio-lmstudio/blob/main/store/answer.png)
 
 ## Before the first use
 
@@ -35,6 +35,8 @@ The words of a search and the address of a page go to automatio.ai with your key
 A web page is written by strangers, and a small model can take a sentence on it for an instruction. Keep that in mind when you also switch on tools that change files.
 
 ## Work on it
+
+The code with its tests: [github.com/automatio-co/automatio-lmstudio](https://github.com/automatio-co/automatio-lmstudio)
 
 ```sh
 npm ci --ignore-scripts
